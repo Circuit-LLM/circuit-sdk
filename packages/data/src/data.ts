@@ -218,6 +218,14 @@ export class Data {
   validators() { return this.get('/api/validators'); }
   bridgeActivity() { return this.get('/api/bridge-activity'); }
   nftOverview() { return this.get('/api/nft-overview'); }
+  /** All indexed Tensor collection floors (on-chain). sort: 'listed' | 'floor' | '-floor'. */
+  nftFloors(opts: { limit?: number; sort?: 'listed' | 'floor' | '-floor' } = {}) {
+    return this.get('/api/nft/floors', { limit: opts.limit, sort: opts.sort });
+  }
+  /** One Tensor collection's floor, listed count and cheapest open listings, by verified-collection address. */
+  nftCollection(collection: string, opts: { listings?: number } = {}) {
+    return this.get(`/api/nft/collection/${collection}`, { listings: opts.listings });
+  }
   topPools() { return this.get('/api/top-pools'); }
 
   // ── price feed (real-time, free) ───────────────────────────────────────────
