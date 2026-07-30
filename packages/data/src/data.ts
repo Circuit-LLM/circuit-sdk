@@ -226,6 +226,30 @@ export class Data {
   nftCollection(collection: string, opts: { listings?: number } = {}) {
     return this.get(`/api/nft/collection/${collection}`, { listings: opts.listings });
   }
+  /** Global NFT market snapshot: indexed collections, total listings, bid coverage, live arb count, median floor. */
+  nftMarket() { return this.get('/api/nft/market'); }
+  /** Mark-to-market NFT arbitrage — collections whose floor sits at/below the best standing collection bid, ranked by netSpreadSol (after royalty + fees on both legs). Bids can be stale/thin; verify before acting. */
+  nftArb(opts: { minSpreadSol?: number; limit?: number } = {}) {
+    return this.get('/api/nft/arb', { minSpreadSol: opts.minSpreadSol, limit: opts.limit });
+  }
+  /** Inspect one NFT by mint: listed?, price, collection (+ name), floor, best standing bid, and sellableIntoBid. */
+  nftAsset(mint: string) { return this.get(`/api/nft/asset/${mint}`); }
+  /** Full standing collection-bid depth for a collection (highest first). `limit` ≤ 200, default 50. */
+  nftBids(collection: string, opts: { limit?: number } = {}) {
+    return this.get(`/api/nft/bids/${collection}`, { limit: opts.limit });
+  }
+  /** Resolve a collection by NAME to its on-chain address (+ floor, listing count). `q` min 2 chars. */
+  nftSearch(q: string, opts: { limit?: number } = {}) {
+    return this.get('/api/nft/search', { q, limit: opts.limit });
+  }
+  /** Recent listing ACTIVITY for a collection (fills/delists at last price, + avg/median) — a velocity read, not confirmed sales. `limit` ≤ 100, default 50. */
+  nftSales(collection: string, opts: { limit?: number } = {}) {
+    return this.get(`/api/nft/sales/${collection}`, { limit: opts.limit });
+  }
+  /** A wallet's NFTs with floor mark-to-market total (a lower bound). `limit` ≤ 500, default 200. */
+  walletNfts(owner: string, opts: { limit?: number } = {}) {
+    return this.get(`/api/nft/wallet/${owner}`, { limit: opts.limit });
+  }
   topPools() { return this.get('/api/top-pools'); }
 
   // ── price feed (real-time, free) ───────────────────────────────────────────
