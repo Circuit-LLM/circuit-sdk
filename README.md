@@ -40,7 +40,7 @@ Circuit is a network of decentralized, pay-per-use primitives: a contributor-own
 It's layered, and **an agent composes the whole stack** — it *thinks* (inference), *senses* (data), *acts* (custody), and *lives* somewhere (hosting):
 
 - **Inference** — stream the decentralized 72B with an OpenAI-compatible client; pay per call, automatically.
-- **Data** — 70+ typed market & on-chain endpoints (token price, wallet analytics, security, DeFi, real-time price feed, …) — full data-API coverage, with a generic `get()` escape hatch for anything new.
+- **Data** — 70+ typed market & on-chain endpoints (token price, wallet analytics, security, DeFi, NFT floors & arbitrage, real-time price feed, …) — full data-API coverage, with a generic `get()` escape hatch for anything new.
 - **Wallet** — SOL + CIRC (Token-2022) balances, transfers, and Jupiter swaps.
 - **x402** — the payment spine: turn any `402 Payment Required` into an on-chain CIRC micropayment + retry. No accounts, no API keys — **a wallet is the account and the meter.**
 - **Agents** — write a `CircuitAgent`, implement `tick()`, and it runs on a stranger's CPU where **funds can't be stolen**: the signing key is off-box and the only verbs are `buy`/`sell` within your policy.

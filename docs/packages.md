@@ -138,7 +138,10 @@ class Data {
   // market / defi / chain
   marketOverview(); marketSentiment(); newTokens();
   defiOverview(); yields(); stakingYields();
-  networkStats(); news(); validators(); bridgeActivity(); nftOverview(); topPools();
+  networkStats(); news(); validators(); bridgeActivity(); topPools();
+  // nft (Tensor, computed on-chain)
+  nftMarket(); nftFloors(opts?); nftCollection(coll, opts?); nftArb(opts?); nftAsset(mint);
+  nftBids(coll, opts?); nftSearch(q, opts?); nftSales(coll, opts?); walletNfts(owner, opts?); nftOverview();
 }
 ```
 
